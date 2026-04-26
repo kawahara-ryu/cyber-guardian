@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG風クイズアドベンチャー「サイバー・ガーディアン」</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen active">
+            <h1 class="glitch" data-text="CYBER GUARDIAN">CYBER GUARDIAN</h1>
+            <p class="subtitle">情報社会を守る戦い</p>
+            <button id="start-btn" class="cyber-btn">SYSTEM START</button>
+        </div>
+
+        <!-- Difficulty Screen -->
+        <div id="difficulty-screen" class="screen">
+            <h2 class="neon-text" style="font-size: 2rem; margin-top: 15vh;">SELECT DIFFICULTY</h2>
+            <div style="display: flex; flex-direction: column; gap: 20px; align-items: center; margin-top: 50px;">
+                <button id="btn-normal" class="cyber-btn" style="width: 250px;">NORMAL (4択問題)</button>
+                <button id="btn-hard" class="cyber-btn warning" style="width: 250px;">HARD (○×問題)</button>
+            </div>
+        </div>
+
+        <!-- Battle Screen -->
+        <div id="battle-screen" class="screen">
+            <div class="battle-header">
+                <div class="player-stats">
+                    <div class="name">YOU</div>
+                    <div class="hp-bar-container">
+                        <div id="player-hp-bar" class="hp-bar player"></div>
+                    </div>
+                    <div id="player-hp-text" class="hp-text">100 / 100</div>
+                </div>
+                <div class="enemy-stats">
+                    <div id="enemy-name" class="name">ENEMY</div>
+                    <div class="hp-bar-container">
+                        <div id="enemy-hp-bar" class="hp-bar enemy"></div>
+                    </div>
+                    <div id="enemy-hp-text" class="hp-text">100 / 100</div>
+                </div>
+            </div>
+
+            <div class="battle-area">
+                <div id="player-sprite" class="sprite player-sprite"></div>
+                <div id="enemy-sprite" class="sprite enemy-sprite"></div>
+                
+                <!-- Damage effects -->
+                <div id="damage-effect" class="damage-effect hidden">-20</div>
+            </div>
+
+            <div id="quiz-panel" class="quiz-panel">
+                <div id="timer-container" style="width: 100%; height: 5px; background: #333; margin-bottom: 10px;">
+                    <div id="timer-bar" style="width: 100%; height: 100%; background: #00f0ff; transition: width 0.1s linear;"></div>
+                </div>
+                <div class="scanline"></div>
+                <div id="question-number" class="q-num">Q1</div>
+                <div id="question-text" class="q-text">問題文がここに入ります。</div>
+                <div id="options-container" class="options">
+                    <!-- Options will be generated here -->
+                </div>
+            </div>
+            
+            <div id="feedback-panel" class="feedback-panel hidden">
+                <h2 id="feedback-result">正解！</h2>
+                <p id="feedback-explanation">解説文がここに入ります。</p>
+                <button id="next-btn" class="cyber-btn">NEXT</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen bluescreen" style="overflow-y: auto;">
+            <h1>A fatal exception 0E has occurred.</h1>
+            <p>* The current application will be terminated.</p>
+            <p>* Your grade may be lost.</p>
+            <p>SYSTEM FAILED. PRESS BUTTON TO REBOOT.</p>
+            
+            <div id="gameover-review-area" style="margin-top: 30px; background: rgba(0,0,0,0.5); padding: 15px; border: 1px solid #555; display: none;">
+                <h3 style="color: #ff5555; margin-bottom: 10px;">[ERROR LOG: 間違えた問題の復習]</h3>
+                <div id="gameover-review-list" style="font-size: 0.9rem; line-height: 1.5;"></div>
+            </div>
+
+            <button id="restart-btn" class="cyber-btn warning">REBOOT SYSTEM</button>
+        </div>
+
+        <!-- Clear Screen -->
+        <div id="clear-screen" class="screen" style="overflow-y: auto; justify-content: flex-start; padding-top: 40px;">
+            <h1 class="neon-text">MISSION CLEARED</h1>
+            <p style="text-align: center; font-size: 1.2rem;">情報社会の平和は守られた！</p>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <h2 style="font-family: var(--font-cyber); font-size: 2rem; color: var(--primary);">RANK: <span id="rank-display" style="font-size: 4rem; text-shadow: 0 0 20px var(--primary);">S</span></h2>
+            </div>
+
+            <div style="margin: 10px 0; padding: 15px; background: rgba(0, 240, 255, 0.1); border: 1px solid var(--primary); text-align: center;">
+                <p style="font-size: 1.1rem; margin-bottom: 5px;">Google Classroomのコメント欄に以下の「あいことば」を入力してください。</p>
+                <h2 id="secret-word" style="color: #ff003c; font-family: var(--font-main); font-size: 1.5rem;">あいことば: </h2>
+            </div>
+
+            <div id="clear-review-area" style="margin: 20px 0; background: rgba(0,0,0,0.5); padding: 15px; border: 1px solid #444; display: none;">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">[DATA LOG: 復習コーナー]</h3>
+                <div id="clear-review-list" style="font-size: 0.9rem; line-height: 1.5;"></div>
+            </div>
+
+            <button id="home-btn" class="cyber-btn" style="margin-top: 20px;">RETURN TO BASE</button>
+        </div>
+    </div>
+
+    <!-- Load scripts -->
+    <script src="questions.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
