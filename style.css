@@ -273,7 +273,7 @@ h1, h2 {
   justify-content: space-between;
   align-items: center;
   padding: 0 20px;
-  height: 100px;
+  height: 80px;
 }
 
 .sprite {
@@ -391,8 +391,7 @@ h1, h2 {
 .q-text {
   font-size: 1.1rem;
   line-height: 1.5;
-  margin-bottom: 20px;
-  flex-grow: 1;
+  margin-bottom: 10px;
 }
 
 .options {
@@ -536,7 +535,7 @@ h1, h2 {
   .q-text { font-size: 0.9rem; margin-bottom: 10px; }
   .battle-area {
     padding: 0 10px;
-    height: 70px;
+    height: 60px;
   }
   .player-sprite, .enemy-sprite {
     width: 50px;
