@@ -18,19 +18,18 @@ body {
   background-color: var(--bg-color);
   color: var(--text-main);
   font-family: var(--font-main);
-  overflow: hidden; /* Prevent scrolling in game */
+  overflow: auto;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
   width: 100vw;
 }
 
 #game-container {
   width: 100%;
   max-width: 800px;
-  height: 100%;
-  max-height: 900px;
+  height: 100vh;
   position: relative;
   background: radial-gradient(circle at center, #112240 0%, #020c1b 100%);
   border: 1px solid var(--primary);
@@ -64,6 +63,7 @@ body {
   display: none;
   flex-direction: column;
   padding: 20px;
+  overflow-y: auto;
 }
 
 .screen.active {
@@ -267,12 +267,13 @@ h1, h2 {
 }
 
 .battle-area {
-  flex-grow: 1;
+  flex: 0 0 auto;
   position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0 20px;
+  height: 100px;
 }
 
 .sprite {
@@ -287,18 +288,17 @@ h1, h2 {
 .player-sprite {
   width: 100px;
   height: 100px;
-  background-image: url('file:///C:/Users/ryuto/.gemini/antigravity/brain/f90357b8-79ae-45cf-be1d-1a4f2a020646/cyber_cat_guardian_1777187394150.png');
+  background-image: url('./cyber_cat_guardian.png');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  position: relative;
-  /* Glow effect instead of hard borders */
   filter: drop-shadow(0 0 10px var(--primary));
 }
 
 .enemy-sprite {
   width: 120px;
   height: 120px;
+  background-image: url('./cyber_criminal.png');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -306,12 +306,8 @@ h1, h2 {
   animation: float 2s infinite ease-in-out alternate;
 }
 
-.enemy-sprite.cyber {
-  background-image: url('file:///C:/Users/ryuto/.gemini/antigravity/brain/f90357b8-79ae-45cf-be1d-1a4f2a020646/cyber_criminal_nanobanana_1777185421040.png');
-}
-
 .enemy-sprite.fakenews {
-  background-image: url('file:///C:/Users/ryuto/.gemini/antigravity/brain/f90357b8-79ae-45cf-be1d-1a4f2a020646/fakenews_monster_nanobanana_1777185436740.png');
+  background-image: url('./fakenews_monster.png');
 }
 
 @keyframes float {
@@ -361,10 +357,10 @@ h1, h2 {
 .quiz-panel {
   background: var(--panel-bg);
   border: 1px solid var(--primary);
-  padding: 20px;
+  padding: 15px;
   position: relative;
   overflow: hidden;
-  min-height: 250px;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
 }
@@ -530,10 +526,34 @@ h1, h2 {
 
 /* Responsive */
 @media (max-width: 600px) {
+  body {
+    align-items: flex-start;
+  }
   .options {
     grid-template-columns: 1fr; /* 1 column on mobile */
   }
   .glitch { font-size: 2rem; }
-  .q-text { font-size: 1rem; }
-  .battle-area { padding: 0; }
+  .q-text { font-size: 0.9rem; margin-bottom: 10px; }
+  .battle-area {
+    padding: 0 10px;
+    height: 70px;
+  }
+  .player-sprite, .enemy-sprite {
+    width: 50px;
+    height: 50px;
+  }
+  .quiz-panel {
+    padding: 10px;
+  }
+  .option-btn {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+  .battle-header {
+    padding: 5px;
+    margin-bottom: 10px;
+  }
+  .name { font-size: 0.9rem; }
+  .hp-text { font-size: 0.75rem; }
+  .q-num { font-size: 1rem; margin-bottom: 5px; }
 }
